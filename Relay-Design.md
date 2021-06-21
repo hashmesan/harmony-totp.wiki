@@ -10,7 +10,7 @@ In the case of wallet creation, the user is also required to send a first deposi
 
 WalletFactory(implementation) => Wallet Factory clones wallet implementation. Implementation can be switched out to newer wallets as we have new features and bug fixes.
 
-Forwarder => Forwarder addresses only purpose is to forward any funds received to the Relayer.  It acts as a unique way to identify which funds associate to what New Wallet information.
+Forwarder => Forwarder addresses only purpose is to forward any funds received to the Relayer.  It acts as a unique way to identify which funds associate to what New Wallet information. [2](https://github.com/argentlabs/deposit-forwarder) Also referenced Quanta labs work on crosschain.
 
 Relayer (walletfactory) => Relayer uses walletfactory to generate new wallets. Here's the process of how relayer wallet creation works.
 
@@ -22,3 +22,29 @@ Relayer (walletfactory) => Relayer uses walletfactory to generate new wallets. H
 6. Daily/Weekly: the relayer operator will call Contract Relayer:collectFees(), and this replenish relayer's fees to continue calling (1)(5).
 
 As a technical note, Relayer and WalletFactory uses [CREATE2](https://github.com/harmony-one/harmony/blob/d1436cc60272e73046b40113ed9394e291dd6c2d/hmy/tracers/block_tracer.go#L53) to create counterfactual addresses.
+
+TOTPWallet => This is the smart contract wallet. It implements 
+```
+    function executeMetaTx(
+            bytes   calldata data,
+            bytes   calldata signatures,
+            uint256 nonce,
+            uint256 gasPrice,
+            uint256 gasLimit,
+            address refundToken,
+            address refundAddress            
+        ) external 
+```
+Based on argent [1](https://github.com/argentlabs/argent-contracts/blob/79b60e224353d4f9bbb22b1c7d157e46103c122b/contracts/modules/RelayerManager.sol#L81) This function allows any self - execution of function and verify single or multsig (social recovery), and deduct the fees to the refundAddress.
+
+## Web Service
+
+The web service implements the account creation flows above, basic account queries, and forward meta tx (smart wallet operations). The relayer shall have a regular account to pay for all the fees. MetaTX fees will be refunded directly by the smart wallet contract on every execution.
+
+## References
+
+[1] https://github.com/argentlabs/argent-contracts/blob/79b60e224353d4f9bbb22b1c7d157e46103c122b/contracts/modules/RelayerManager.sol#L81
+
+[2] https://github.com/argentlabs/deposit-forwarder
+
+[3] https://github.com/Loopring/protocols/blob/master/packages/hebao_v2/contracts/base/WalletFactory.sol
