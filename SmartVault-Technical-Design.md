@@ -12,7 +12,7 @@ However, most users have difficulty asking or trust someone else to be an author
 
 Ivan Homoliak, et al proposed a novel solution in [SmartOTPs: An Air Gapped 2-Factor Authentication Smart-Contract Wallet (AFT'20)](https://arxiv.org/pdf/1812.03598.pdf), which shows [Merkle Tree](https://en.wikipedia.org/wiki/Merkle_tree) can be used to verify the posession of the correct OTP code at the given counter, and the original OTP secret. Essentially all the OTPs are hashed, and stored at the client. 1) The root hash is stored on the contract. 2) The client sends the current OTP, and the merkle proof (the hashes in the chain to compute to root). 3) The smart contract hashes the OTP, along with the merkle proof to validate that the root is the same thereby providing the user has the correct OTP, and secret.
 
-<img src="designs/bootstrap_smartotp.png" height=400/>
+<img src="https://github.com/hashmesan/harmony-totp/blob/develop/designs/bootstrap_smartotp.png?raw=true" height=400/>
 
 Ivan's implementation uses a custom Authenticator capable of generating OTP in form of mnemnic words and providing 128bits entropy. This is an important point to remember as our design calls for widely used Google Authenticator (GA). 
 
