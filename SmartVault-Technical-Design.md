@@ -1,4 +1,3 @@
-# SmartVault
 
 ### Motivation
 
