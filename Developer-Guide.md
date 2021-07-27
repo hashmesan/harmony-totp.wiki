@@ -75,3 +75,8 @@ and run it `sh ganache.sh` on a separate terminal.
 
 Webclient [config.js](https://github.com/hashmesan/harmony-totp/blob/develop/webclient/src/config.js) refers to `development` 
 Truffle always refers to `development`. Make sure you run truffle with `--network development`.
+
+### Building Dapps
+
+There's a world of possibilities in implementing dapps, and defi into the wallet. Aave, Balancer, Curve, Uniswap, Yearn, Compound are been integrated with other wallets like [argents](https://github.com/argentlabs/argent-contracts/tree/develop/contracts/infrastructure/dapp)
+
