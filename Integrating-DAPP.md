@@ -1,6 +1,6 @@
 ## Overview
 
-The SmartVault wallet provides generalized function call to interact with any other smart contract without modifying the wallet code itself. This method is called "multi-call". Multiple calls can be made on behalf of the wallet via this call.  
+The SmartVault wallet provides generalized function call to interact with any other smart contract without modifying the wallet code itself. This method is called "multi-call". Multiple calls can be made on behalf of the wallet via the submitTransaction relayer call. This means you can focus on building your app without worrying how it will be integrated with SmartVault. We showcased how it works with Uniswap in the example below. 
 
 ## Example: VIPER/UNISWAP with SmartVault
 
