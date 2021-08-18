@@ -80,3 +80,4 @@ Truffle always refers to `development`. Make sure you run truffle with `--networ
 
 There's a world of possibilities in implementing dapps, and defi into the wallet. Aave, Balancer, Curve, Uniswap, Yearn, Compound can be found in other wallets like [argents](https://github.com/argentlabs/argent-contracts/tree/develop/contracts/infrastructure/dapp), loopring, and gnosis.
 
+See [Integration Dapps](https://github.com/hashmesan/harmony-totp/wiki/Integrating-DAPP)
