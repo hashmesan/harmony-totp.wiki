@@ -65,7 +65,7 @@ You can run without IPFS account. When you create an account, don't pass domains
 
 ### Development Workflow
 
-Depending on the feature you are building, you do not have to run all of the components.  We already run the mainnet0 (shard0) and testnet3 (shard3). If your work is limited to testnet & mainnet, you don't have to run relayer.  If you are doing heavy development on the smart contract it may be more efficient to do your testing on `development` network.
+Depending on the feature you are building, you do not have to run all of the components.  We already run the mainnet0 (shard0) and testnet3 (shard0 and shard3). If your work is limited to testnet & mainnet, you don't have to run relayer.  If you are doing heavy development on the smart contract it may be more efficient to do your testing on `development` network.
 
 Untar a prebuilt ganache db which contains the ENS smart contracts already deployed to `0xD29154f92F4825202768961ca44d1ffE26C11F76`
 ```
