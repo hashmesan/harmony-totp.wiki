@@ -2,6 +2,8 @@
 
 The SmartVault wallet provides generalized function call to interact with any other smart contract without modifying the wallet code itself. This method is called "multi-call". Multiple calls can be made on behalf of the wallet via the submitTransaction relayer call. This means you can focus on building your app without worrying how it will be integrated with SmartVault. We showcased how it works with Uniswap in the example below. 
 
+[Demo Video](https://www.dropbox.com/s/kxa80lcgf4csqzl/smartvault_viperswap_demo.mp4?dl=0)
+
 ## Example: VIPER/UNISWAP with SmartVault
 
 Let's build a simple script to swap ONE for VIPER coin using the `swapETHForExactTokens`.
