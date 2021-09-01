@@ -76,6 +76,14 @@ and run it `sh ganache.sh` on a separate terminal.
 Webclient [config.js](https://github.com/hashmesan/harmony-totp/blob/develop/webclient/src/config.js) refers to `development` 
 Truffle always refers to `development`. Make sure you run truffle with `--network development`.
 
+**Send ONE in development**
+
+```
+truffle console
+> web3.eth.getAccounts().then(accounts=>firstAccount=accounts[0]);
+> web3.eth.sendTransaction({from: firstAccount, to: "", value: web3.utils.toWei("2.0")});
+```
+
 ### Building Dapps
 
 There's a world of possibilities in implementing dapps, and defi into the wallet. Aave, Balancer, Curve, Uniswap, Yearn, Compound can be found in other wallets like [argents](https://github.com/argentlabs/argent-contracts/tree/develop/contracts/infrastructure/dapp), loopring, and gnosis.
